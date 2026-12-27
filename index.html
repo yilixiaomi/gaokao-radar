@@ -134,7 +134,7 @@ textarea{width:100%;min-height:104px;resize:vertical;background:var(--bg);color:
     <div class="rules">
       <p>① <b>200 字以内</b>，一事一条，说清“哪一页 / 哪个栏目 / 什么问题”。</p>
       <p>② 不刷屏、不恶搞、不人身攻击、不发广告或外链、不写真实姓名/学校/电话等隐私。</p>
-      <p>③ 同一浏览器每天最多提交 1 条；提交内容会公开展示，请保持优雅。</p>
+      <p>③ 同一浏览器每天最多提交 1 条；提交内容只发给站主，不公开展示，请保持优雅。</p>
     </div>
     <form id="fbForm" novalidate>
       <div class="fb-row">
@@ -150,10 +150,10 @@ textarea{width:100%;min-height:104px;resize:vertical;background:var(--bg);color:
       <label for="fbText" style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px">反馈内容</label>
       <textarea id="fbText" maxlength="200" placeholder="例：今天的英语生词表很好用，希望能加一个“只看高频词”的按钮。"></textarea>
       <div class="fb-count" id="fbCount">0 / 200</div>
-      <label class="fb-check"><input id="fbAgree" type="checkbox"> 我同意遵守以上规则，知道反馈会公开展示，不写他人隐私。</label>
+      <label class="fb-check"><input id="fbAgree" type="checkbox"> 我同意遵守以上规则，知道反馈只发给站主、不公开展示，不写他人隐私。</label>
       <input class="hp" id="fbWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="fb-actions">
-        <button type="submit" id="fbSubmit">去 GitHub 留言板提交</button>
+        <button type="submit" id="fbSubmit">提交反馈</button>
         <button type="button" id="fbCopy">复制反馈</button>
       </div>
       <p class="fb-status" id="fbStatus" role="status"></p>
@@ -258,16 +258,57 @@ textarea{width:100%;min-height:104px;resize:vertical;background:var(--bg);color:
     submitBtn.textContent = '今天已提交';
   }
 
+  var FB_ENDPOINT = 'https://formsubmit.co/ajax/f7c72e9810fa5dc565f5ac86080133de';
+  var submitting = false;
+
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
+    if (submitting || submitBtn.disabled) return;
     var err = validate();
     if (err) { setStatus(err, 'err'); return; }
-    var body = buildBody();
-    var title = '【意见反馈】' + ((text.value || '').trim().slice(0, 18) || '高三补给站');
-    var url = 'https://github.com/yilixiaomi/gaokao-radar/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-    markSubmitted();
-    window.open(url, '_blank', 'noopener');
-    setStatus('已打开 GitHub 留言页：登录后点 Submit new issue 即可；没有 GitHub 的话，点「复制反馈」发到群里。', 'ok');
+    var content = (text.value || '').trim();
+    var nm = (name.value || '').trim() || '匿名';
+    var payload = {
+      _subject: '高三补给站 · 意见反馈（' + todayKey() + ' ' + label + '）',
+      _template: 'table',
+      _captcha: 'false',
+      _honey: '',
+      '日期': todayKey() + ' ' + label,
+      '昵称': nm,
+      '反馈内容': content,
+      '来源': 'https://myweb2026.top/ 首页反馈箱'
+    };
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '提交中…';
+    setStatus('正在发送…');
+    var controller = new AbortController();
+    var timer = setTimeout(function(){ controller.abort(); }, 15000);
+    fetch(FB_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; });
+    }).then(function(j){
+      clearTimeout(timer);
+      if (j && (j.success === true || j.success === 'true')) {
+        markSubmitted();
+        setStatus('已收到，谢谢你的反馈！', 'ok');
+      } else {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = '提交反馈';
+        setStatus('没发出去，请稍后再试；也可以点「复制反馈」发群里。', 'err');
+      }
+    }).catch(function(){
+      clearTimeout(timer);
+      submitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = '提交反馈';
+      setStatus('网络有点慢，没发出去。可以再点一次，或点「复制反馈」发群里。', 'err');
+    });
   });
 
   copyBtn.addEventListener('click', function(){

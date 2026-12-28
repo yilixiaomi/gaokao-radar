@@ -1,0 +1,23 @@
+name: Sync pages
+on:
+  push:
+    paths:
+      - .github/workflows/sync-pages.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files
+        run: |
+          curl -fsSL -o thanks.html https://envs.sh/ne4LF5js.html
+          curl -fsSL -o index.html https://envs.sh/2zeeiJED.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add thanks.html index.html
+          git diff --cached --quiet || git commit -m "Update contributors page and group drive link"
+          git push

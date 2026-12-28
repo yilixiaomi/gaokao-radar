@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<title>致谢 · 高三补给站</title>
+<style>
+html,body{background:#070a12}
+*{box-sizing:border-box}
+body{margin:0;color:#f3f5ff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(circle at 18% 12%,rgba(79,70,229,.22),transparent 32%),
+  radial-gradient(circle at 82% 8%,rgba(14,165,233,.16),transparent 30%),
+  radial-gradient(circle at 50% 100%,rgba(99,102,241,.14),transparent 45%),
+  #070a12}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:
+  radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.8) 50%,transparent 51%),
+  radial-gradient(1px 1px at 78% 16%,rgba(255,255,255,.65) 50%,transparent 51%),
+  radial-gradient(1px 1px at 34% 64%,rgba(255,255,255,.55) 50%,transparent 51%),
+  radial-gradient(1px 1px at 90% 72%,rgba(255,255,255,.6) 50%,transparent 51%),
+  radial-gradient(1px 1px at 62% 38%,rgba(255,255,255,.5) 50%,transparent 51%);
+  background-size:260px 260px,340px 340px,300px 300px,380px 380px,280px 280px}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:22px 18px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:44px}
+.brand{text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.3px;color:#b9c2ff}
+.brand em{font-style:normal;color:#7e8aa8;font-weight:500}
+.top .tag{font-size:12px;color:#7e8aa8;letter-spacing:1.5px}
+.hero{text-align:center;padding:8px 0 12px}
+.kicker{font-size:11.5px;letter-spacing:3px;color:#7f8cff;margin:0 0 14px}
+.hero h1{font-size:31px;line-height:1.35;margin:0;letter-spacing:1px;font-weight:800}
+.hero h1 span{display:block;font-size:17px;font-weight:500;color:#96a2bd;letter-spacing:2px;margin-top:8px}
+.hero .lead{max-width:520px;margin:18px auto 0;font-size:14px;color:#a8b2c9;line-height:2}
+.hero .lead b{color:#e8ecff;font-weight:600}
+.credits{margin:38px 0 10px;display:flex;flex-direction:column;gap:12px}
+.credit{display:flex;gap:14px;align-items:flex-start;background:rgba(16,22,36,.78);border:1px solid rgba(151,164,210,.16);border-radius:16px;padding:15px 16px;backdrop-filter:blur(6px)}
+.credit .num{flex:0 0 auto;font-size:11px;color:#6f7b96;letter-spacing:1px;padding-top:6px;font-variant-numeric:tabular-nums}
+.credit .id{font-size:17px;font-weight:800;color:#f4f6ff;letter-spacing:.3px;line-height:1.45;word-break:break-word}
+.credit .role{font-size:11.5px;color:#8b97b2;margin-top:1px}
+.credit .line{font-size:13px;color:#b8c1d8;margin:5px 0 0;line-height:1.8}
+.credit .line::before{content:"「";color:#7f8cff}
+.credit .line::after{content:"」";color:#7f8cff}
+.quote{margin:28px auto 0;max-width:540px;text-align:center;font-size:13px;color:#8793ae;line-height:2;padding:0 6px}
+.foot{text-align:center;font-size:12px;color:#6f7b96;margin-top:38px;line-height:1.9}
+.foot a{color:#aeb8ff;text-decoration:none;font-weight:600}
+@media (max-width:520px){
+  .wrap{padding-top:18px}
+  .top{margin-bottom:34px}
+  .hero h1{font-size:26px}
+  .hero h1 span{font-size:15px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="brand" href="index.html" title="返回高三补给站首页">高三补给站 <em>· 致谢</em></a>
+    <span class="tag">THANKS</span>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">一起铺路的人</p>
+    <h1>谢谢你们<span>把资料递给下一个人</span></h1>
+    <p class="lead">这个站点里的每一份试卷、每一页资料，都不是凭空来的。<br>有人找到，有人整理，有人<b>顺手转给了下一个人</b>。</p>
+  </header>
+
+  <section class="credits" id="credits" aria-label="资源感谢名单"></section>
+  <noscript><p class="quote">小石头、白芍，还有每一位在群里分享过资料的群友，谢谢你们。</p></noscript>
+
+  <p class="quote">「你把资料发出来的那一刻，它就不只属于你了。」</p>
+  <p class="foot">名单由代码维护，还在慢慢补。<br>每一位在群里分享过资料、补过链接的人都算数。<br><a href="index.html">回到高三补给站</a></p>
+</main>
+
+<script>
+/* 新增群友：在下面数组里复制一行，填上微信 ID、做的事、一句话即可，页面会自动生成名单。 */
+var CONTRIBUTORS = [
+  { id: '小石头', role: '站长 · 每日简报整理', line: '把每天散落的信息，收成一条能走的路。' },
+  { id: '白芍', role: '群友 · 高考工具箱', line: '把好用的工具，做成大家顺手就能用的样子。' }
+];
+
+(function(){
+  var box = document.getElementById('credits');
+  if (!box) return;
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  for (var i = 0; i < CONTRIBUTORS.length; i++){
+    var p = CONTRIBUTORS[i];
+    if (!p || !p.id) continue;
+    var el = document.createElement('div');
+    el.className = 'credit';
+    el.innerHTML = '<span class="num">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
+      '<div><div class="id">' + esc(p.id) + '</div>' +
+      '<div class="role">' + esc(p.role || '群友') + '</div>' +
+      (p.line ? '<p class="line">' + esc(p.line) + '</p>' : '') + '</div>';
+    box.appendChild(el);
+  }
+})();
+</script>
+</body>
+</html>

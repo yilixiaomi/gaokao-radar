@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<title>高考一分一段查询 · 高三补给站</title>
+<style>
+:root{
+  --bg:#f2f4fa;--bg-soft:#eceff9;--card:#fff;--text:#161b2c;--muted:#667086;
+  --line:#e3e7f2;--accent:#4f46e5;--accent-2:#0ea5e9;--weak:rgba(79,70,229,.08);
+  --shadow:0 12px 30px rgba(28,40,82,.07);--radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b0e15;--bg-soft:#1d2433;--card:#151a25;--text:#e9edf7;--muted:#94a0b8;
+    --line:#253047;--accent:#8b93ff;--accent-2:#38bdf8;--weak:rgba(139,147,255,.14);
+    --shadow:0 12px 30px rgba(0,0,0,.42)}
+}
+html{background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+main{max-width:680px;margin:0 auto;padding:22px 16px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.brand{text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.3px;color:var(--accent)}
+.brand em{font-style:normal;color:var(--muted);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.hero{margin:0 0 16px}
+.hero h1{font-size:28px;line-height:1.25;margin:0;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 15px;box-shadow:var(--shadow);margin-top:12px}
+.seg{display:flex;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin-bottom:14px}
+.seg button{flex:1;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:8px 6px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:0 2px 8px rgba(24,36,80,.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+select,input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 10px;font:inherit;font-size:14.5px;outline:none}
+select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--weak)}
+input:disabled,select:disabled{opacity:.55}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{font:inherit;font-size:14px;font-weight:700;border-radius:11px;padding:10px 15px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.actions button#go{background:var(--accent);color:#fff;border-color:transparent;flex:1}
+.actions button:disabled{opacity:.55;cursor:not-allowed}
+.status{font-size:12.5px;color:var(--muted);margin:9px 0 0;min-height:20px}
+.status.err{color:#b42318}
+.status.ok{color:#157f3c}
+.result{margin-top:14px}
+.result[hidden]{display:none}
+.r-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.r-top .where{font-size:12.5px;color:var(--muted)}
+.r-top .badge{font-size:11.5px;color:var(--accent);background:var(--weak);border-radius:999px;padding:2px 8px;font-weight:600}
+.r-main{font-size:38px;font-weight:850;line-height:1.15;letter-spacing:-.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+.r-main small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:5px}
+.r-title{font-size:14px;color:var(--text);margin:5px 0 0;font-weight:700}
+.r-detail{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.75}
+.r-note{font-size:12px;color:var(--muted);margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);line-height:1.7}
+.r-note a,.status a,.note a{color:var(--accent);font-weight:600;text-decoration:none}
+.note{margin-top:14px}
+.note summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--text)}
+.note .body{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.9}
+.note .body p{margin:0 0 6px}
+.note .body p:last-child{margin-bottom:0}
+.foot{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.8}
+.foot a{color:var(--accent);text-decoration:none}
+@media (max-width:520px){
+  main{padding-top:18px}
+  .hero h1{font-size:25px}
+  .r-main{font-size:34px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="brand" href="index.html" title="返回高三补给站首页">高三补给站 <em>· 一分一段</em></a>
+    <span class="pill">2026 最新 · 30 省</span>
+  </div>
+
+  <div class="hero">
+    <h1>一分一段 <em>查询</em></h1>
+    <p class="sub">输入分数查全省位次，也可以输入位次反查分数。选好省份和科类，直接查。</p>
+  </div>
+
+  <section class="card" aria-label="一分一段查询">
+    <div class="seg" role="tablist" aria-label="查询方式">
+      <button type="button" id="tabScore" class="on" role="tab" aria-selected="true">分数 → 位次</button>
+      <button type="button" id="tabRank" role="tab" aria-selected="false">位次 → 分数</button>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="prov">省份</label>
+        <select id="prov"></select>
+      </div>
+      <div>
+        <label for="cat">科类</label>
+        <select id="cat"></select>
+      </div>
+    </div>
+    <div>
+      <label for="val" id="valLabel">你的分数（0–900）</label>
+      <input id="val" type="number" inputmode="numeric" min="0" max="900" step="1" autocomplete="off" placeholder="比如 600">
+    </div>
+    <div class="actions">
+      <button type="button" id="go">查一下</button>
+      <button type="button" id="reset">清空</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <section class="card result" id="result" hidden aria-live="polite"></section>
+
+  <details class="card note">
+    <summary>数据说明（点开看口径）</summary>
+    <div class="body">
+      <p><b>年份：</b>本页是 2026 年各省公开的一分一段表，目前最新；2027 年的表要等 2027 年 6 月高考出分后才会公布。</p>
+      <p><b>科类：</b>多数新高考省份分物理类 / 历史类；新疆 2026 年仍为理科 / 文科；北京、天津、上海、浙江、山东、海南为综合表。</p>
+      <p><b>位次：</b>累计人数可作位次参考；同分考生位次区间相同。广西官方公布两版口径，本页按公开整理的「含地方性加分最高分」版显示；累计人数作位次参考。</p>
+      <p><b>缺失：</b>西藏暂未找到公开的一分一段表，选西藏会给出考试院官网入口。部分省份表来自公开转载整理，建议同时对照省考试院原表；所有结果仅供参考，最终以各省教育考试院公布为准。</p>
+      <p><b>数据加载：</b>第一次查某省时按需加载该省表并缓存在本浏览器，之后重复查询不再走流量。</p>
+    </div>
+  </details>
+
+  <details class="card note">
+    <summary>查到位次后，怎么看学校？</summary>
+    <div class="body">
+      <p>一分一段表只回答「分数 ↔ 位次」，本身不含各校录取线，不能直接给出“能上哪所学校”。</p>
+      <p>可以拿你的位次去对照官方或学校公布的往年投档线（看最低位次，不要只盯分数）：往年最低位次略高于你的是“冲”，与你接近的是“稳”，明显低于你的是“保”。每年招生计划、专业组和选科要求都会变，记得看当年官方计划。</p>
+      <p>本站暂未接入完整权威的院校投档线库，不编造院校推荐，避免误导。</p>
+    </div>
+  </details>
+
+  <p class="foot">高三补给站 · 一分一段查询 · 2026 数据整理于 2026-12-28 · <a href="index.html">返回首页</a></p>
+</main>
+
+<script>
+(function(){
+  var BASE = 'https://aisou.yydl.com/tools/yifenyiduan/';
+  var PROVINCES = [
+    ['北京','beijing.html',['综合']],
+    ['天津','tianjin.html',['综合']],
+    ['河北','hebei.html',['物理类','历史类']],
+    ['山西','shanxi.html',['物理类','历史类']],
+    ['内蒙古','neimenggu.html',['物理类','历史类']],
+    ['辽宁','liaoning.html',['物理类','历史类']],
+    ['吉林','jilin.html',['物理类','历史类']],
+    ['黑龙江','heilongjiang.html',['物理类','历史类']],
+    ['上海','shanghai.html',['综合']],
+    ['江苏','jiangsu.html',['物理类','历史类']],
+    ['浙江','zhejiang.html',['综合']],
+    ['安徽','anhui.html',['物理类','历史类']],
+    ['福建','fujian.html',['物理类','历史类']],
+    ['江西','jiangxi.html',['物理类','历史类']],
+    ['山东','shandong.html',['综合']],
+    ['河南','henan.html',['物理类','历史类']],
+    ['湖北','hubei.html',['物理类','历史类']],
+    ['湖南','hunan.html',['物理类','历史类']],
+    ['广东','guangdong.html',['物理类','历史类']],
+    ['广西','guangxi.html',['物理类','历史类']],
+    ['海南','hainan.html',['综合']],
+    ['重庆','chongqing.html',['物理类','历史类']],
+    ['四川','sichuan.html',['物理类','历史类']],
+    ['贵州','guizhou.html',['物理类','历史类']],
+    ['云南','yunnan.html',['物理类','历史类']],
+    ['西藏','',[]],
+    ['陕西','shaanxi.html',['物理类','历史类']],
+    ['甘肃','gansu.html',['物理类','历史类']],
+    ['青海','qinghai.html',['物理类','历史类']],
+    ['宁夏','ningxia.html',['物理类','历史类']],
+    ['新疆','xinjiang.html',['理科','文科']]
+  ];
+  var PMAP = {};
+  for (var i = 0; i < PROVINCES.length; i++) PMAP[PROVINCES[i][0]] = PROVINCES[i];
+  var THIRD = {'内蒙古':1,'重庆':1,'云南':1,'甘肃':1,'新疆':1};
+
+  var provSel = document.getElementById('prov');
+  var catSel = document.getElementById('cat');
+  var valInput = document.getElementById('val');
+  var valLabel = document.getElementById('valLabel');
+  var goBtn = document.getElementById('go');
+  var resetBtn = document.getElementById('reset');
+  var tabScore = document.getElementById('tabScore');
+  var tabRank = document.getElementById('tabRank');
+  var statusEl = document.getElementById('status');
+  var resultEl = document.getElementById('result');
+  var mode = 'score';
+  var memCache = {};
+
+  function setStatus(msg, kind){
+    statusEl.innerHTML = msg || '';
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function initProvinces(){
+    var html = '';
+    for (var i = 0; i < PROVINCES.length; i++) html += '<option value="' + PROVINCES[i][0] + '">' + PROVINCES[i][0] + '</option>';
+    provSel.innerHTML = html;
+    provSel.value = '山西';
+    fillCats();
+  }
+  function fillCats(){
+    var p = provSel.value;
+    var info = PMAP[p];
+    var cats = info ? info[2] : [];
+    var old = catSel.value;
+    if (!cats.length){
+      catSel.innerHTML = '<option value="">暂无公开表</option>';
+      catSel.disabled = true;
+      valInput.disabled = true;
+      goBtn.disabled = true;
+      setStatus('西藏暂未找到公开的一分一段表，可以直接去 <a href="http://edu.xizang.gov.cn/" target="_blank" rel="noopener">西藏自治区教育考试院官网 ↗</a> 查询。');
+      return;
+    }
+    catSel.disabled = false;
+    valInput.disabled = false;
+    goBtn.disabled = false;
+    var h = '';
+    for (var i = 0; i < cats.length; i++) h += '<option value="' + cats[i] + '">' + cats[i] + '</option>';
+    catSel.innerHTML = h;
+    if (cats.indexOf(old) >= 0) catSel.value = old;
+    setStatus('');
+  }
+
+  function setMode(m){
+    mode = m;
+    tabScore.className = m === 'score' ? 'on' : '';
+    tabRank.className = m === 'rank' ? 'on' : '';
+    tabScore.setAttribute('aria-selected', m === 'score' ? 'true' : 'false');
+    tabRank.setAttribute('aria-selected', m === 'rank' ? 'true' : 'false');
+    if (m === 'score'){
+      valLabel.textContent = '你的分数（0–900）';
+      valInput.placeholder = '比如 600';
+      valInput.min = 0; valInput.max = 900;
+    } else {
+      valLabel.textContent = '你的位次（填整数）';
+      valInput.placeholder = '比如 10000';
+      valInput.min = 1; valInput.max = 1000000;
+    }
+    resultEl.hidden = true;
+    setStatus('');
+  }
+
+  function parseLabel(raw){
+    raw = String(raw || '').replace(/\s+/g, '');
+    var mTop = raw.match(/^(\d+)(?:及以上|以上|\+)$/);
+    if (mTop){ var x = +mTop[1]; return {t:'top', l:x + '及以上', lo:x, hi:x}; }
+    var mRange = raw.match(/^(\d+)[-—~至](\d+)$/);
+    if (mRange){ var a = +mRange[1], b = +mRange[2]; return {t:'band', l:Math.min(a,b) + '–' + Math.max(a,b), lo:Math.min(a,b), hi:Math.max(a,b)}; }
+    var m = raw.match(/^(\d+)/);
+    if (m){ var v = +m[1]; return {t:'score', l:String(v), lo:v, hi:v}; }
+    return null;
+  }
+
+  function finishRows(rows){
+    var prev = 0;
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i];
+      r.same = r.t === 'top' ? null : (r.cum - prev);
+      if (r.rank){
+        r.rLo = r.rank; r.rHi = r.cum;
+      } else {
+        r.rLo = prev + 1; r.rHi = r.cum;
+      }
+      prev = r.cum;
+    }
+    return rows;
+  }
+
+  function parseAisou(html){
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var tables = doc.querySelectorAll('table');
+    var out = {};
+    if (!tables.length) return out;
+    var headings = doc.querySelectorAll('h1,h2,h3,h4');
+    // 按文档顺序找每张表前最近的标题
+    var order = doc.querySelectorAll('h1,h2,h3,h4,table');
+    var lastHead = '';
+    var idx = 0;
+    var cats = PMAP[provSel.value] ? PMAP[provSel.value][2] : ['物理类','历史类'];
+    for (var k = 0; k < order.length; k++){
+      var el = order[k];
+      if (el.tagName && /^H[1-4]$/.test(el.tagName)){
+        lastHead = (el.textContent || '').replace(/\s+/g, '');
+      } else if (el.tagName === 'TABLE'){
+        var cat = '';
+        for (var c = 0; c < cats.length; c++){
+          if (lastHead.indexOf(cats[c]) >= 0){ cat = cats[c]; break; }
+        }
+        if (!cat) cat = cats[Math.min(idx, cats.length - 1)];
+        var trs = el.querySelectorAll('tr');
+        var rows = [];
+        for (var ti = 0; ti < trs.length; ti++){
+          var tds = trs[ti].querySelectorAll('td,th');
+          if (tds.length < 2) continue;
+          var lab = (tds[0].textContent || '').replace(/\s+/g, '');
+          if (!lab || lab.indexOf('分数') >= 0 || lab.indexOf('总分') >= 0) continue;
+          var labInfo = parseLabel(lab);
+          if (!labInfo) continue;
+          var cumTxt = (tds[2] ? tds[2].textContent : tds[1].textContent) || '';
+          var cum = parseInt(cumTxt.replace(/[^\d]/g, ''), 10);
+          if (!isFinite(cum)) continue;
+          labInfo.cum = cum;
+          rows.push(labInfo);
+        }
+        if (rows.length && !out[cat]) out[cat] = finishRows(rows);
+        idx++;
+      }
+    }
+    return out;
+  }
+
+  function loadProvince(prov, cat){
+    if (memCache[prov]) return {then:function(fn){ fn(memCache[prov][cat]); }};
+    var key = 'yf2026:v1:' + prov;
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw){
+        var obj = JSON.parse(raw);
+        if (obj && obj.c && obj.c[cat]){
+          memCache[prov] = obj.c;
+          return {then:function(fn){ fn(obj.c[cat]); }};
+        }
+      }
+    } catch (e) {}
+    var info = PMAP[prov];
+    if (!info || !info[1]) return {then:function(ok, fail){ fail(new Error('no-source')); }};
+    if (!window.fetch) return {then:function(ok, fail){ fail(new Error('no-fetch')); }};
+    return fetch(BASE + info[1], { cache: 'force-cache' }).then(function(r){
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text();
+    }).then(function(html){
+      var parsed = parseAisou(html);
+      if (!parsed[cat]) throw new Error('no-cat');
+      memCache[prov] = parsed;
+      try { localStorage.setItem(key, JSON.stringify({c: parsed})); } catch (e) {}
+      return parsed[cat];
+    });
+  }
+
+  function sourceNote(prov){
+    if (prov === '广西') return '广西官方公布两版口径，本页按公开整理的「含地方性加分最高分」版显示，累计人数作位次参考。';
+    if (THIRD[prov]) return '该省表为公开转载整理，建议对照省考试院原表。';
+    return '';
+  }
+
+  function renderResult(prov, cat, rows, html){
+    resultEl.innerHTML = html;
+    resultEl.hidden = false;
+    if (resultEl.scrollIntoView) {
+      try { resultEl.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch (e) { resultEl.scrollIntoView(false); }
+    }
+  }
+  function resultHead(prov, cat){
+    var note = sourceNote(prov);
+    return '<div class="r-top"><span class="where">2026 年 · ' + esc(prov) + ' · ' + esc(cat) + '</span><span class="badge">一分一段</span></div>' +
+      '<div class="r-title">' + esc(prov) + ' 2026 年 ' + esc(cat) + '</div>' +
+      (note ? '<p class="r-note" style="border-top:0;padding-top:2px;margin-top:4px">' + esc(note) + '</p>' : '');
+  }
+
+  function doScore(){
+    var prov = provSel.value, cat = catSel.value;
+    var raw = (valInput.value || '').trim();
+    if (!/^\d+$/.test(raw)){ setStatus('请填一个整数分数，比如 600。', 'err'); return; }
+    var s = parseInt(raw, 10);
+    if (s < 0 || s > 900){ setStatus('分数请填 0–900 之间的整数。', 'err'); return; }
+    setStatus('正在读取该省 2026 年一分一段表…');
+    loadProvince(prov, cat).then(function(rows){
+      rows = finishRows(rows);
+      var top = rows[0], last = rows[rows.length - 1];
+      if (!top) { setStatus('这个科类暂时没有数据。', 'err'); return; }
+      if (s > top.hi && top.t !== 'top'){
+        setStatus('你填的 ' + s + ' 分高于表内收录的最高分（' + top.lo + ' 分）。这张表没有列出更高分段，请查看省考试院原表。', 'err');
+        return;
+      }
+      var row = null;
+      for (var i = 0; i < rows.length; i++){
+        var r = rows[i];
+        if (r.t === 'top' && s >= r.lo){ row = r; break; }
+        if (r.t === 'band' && s >= r.lo && s <= r.hi){ row = r; break; }
+        if (r.t === 'score' && s === r.lo){ row = r; break; }
+      }
+      if (!row){
+        if (s < last.lo){
+          setStatus('表内最低只收录到 ' + last.lo + ' 分，你的分数低于这个范围。可以去看省考试院完整表。', 'err');
+          return;
+        }
+        var hiRow = null, loRow = null;
+        for (var j = 0; j < rows.length; j++){
+          if (rows[j].t === 'top') continue;
+          if (rows[j].lo > s && !hiRow) hiRow = rows[j];
+          if (rows[j].hi < s && !loRow) loRow = rows[j];
+        }
+        var msg = '表里没有 ' + s + ' 分这一档（通常表示这个分数没有人）。';
+        if (hiRow) msg += '往上看：' + esc(hiRow.l) + ' 分累计 ' + fmt(hiRow.cum) + ' 人；';
+        if (loRow) msg += '往下看：' + esc(loRow.l) + ' 分累计 ' + fmt(loRow.cum) + ' 人。';
+        setStatus(msg, '');
+        return;
+      }
+      var h = resultHead(prov, cat) + '<div class="r-main">' + fmt(row.rank || row.cum) + '<small>' + (row.rank ? '全省名次（广西官方）' : (row.t === 'top' ? '累计人数' : '累计位次')) + '</small></div>';
+      if (row.t === 'top'){
+        h += '<p class="r-detail"><b>' + esc(row.l) + '</b> 分及以上，累计 <b>' + fmt(row.cum) + '</b> 人。' + (s > row.lo ? '你填的 ' + s + ' 分按该档（' + row.lo + ' 分及以上）查。' : '') + '</p>';
+      } else if (row.t === 'band'){
+        h += '<p class="r-detail">你填的 ' + s + ' 分落在 <b>' + esc(row.l) + '</b> 分段：该分段 <b>' + fmt(row.same) + '</b> 人，累计 <b>' + fmt(row.cum) + '</b> 人。</p>';
+      } else if (row.rank){
+        h += '<p class="r-detail"><b>' + row.lo + ' 分</b>：同分 <b>' + fmt(row.same) + '</b> 人，累计 <b>' + fmt(row.cum) + '</b> 人；官方名次 <b>' + fmt(row.rank) + '</b>。</p>';
+      } else {
+        var loRank = row.cum - row.same + 1;
+        h += '<p class="r-detail"><b>' + row.lo + ' 分</b>：同分 <b>' + fmt(row.same) + '</b> 人，累计 <b>' + fmt(row.cum) + '</b> 人。' + (row.same > 1 ? '你的位次区间约 <b>' + fmt(loRank) + '–' + fmt(row.cum) + '</b> 名。' : '') + '</p>';
+      }
+      h += '<p class="r-note">累计人数就是该分数段的最低位次；同分考生具体排序看各省投档规则。数据仅供参考，请以省考试院公布为准。</p>';
+      setStatus('');
+      renderResult(prov, cat, rows, h);
+    }, function(){
+      setStatus('没加载出来：可能是网络慢或数据源暂时不可用。可以稍后再试，或去省考试院官网查。', 'err');
+    });
+  }
+
+  function doRank(){
+    var prov = provSel.value, cat = catSel.value;
+    var raw = (valInput.value || '').trim();
+    if (!/^\d+$/.test(raw) || parseInt(raw, 10) < 1){ setStatus('位次请填正整数，比如 10000。', 'err'); return; }
+    var rk = parseInt(raw, 10);
+    setStatus('正在读取该省 2026 年一分一段表…');
+    loadProvince(prov, cat).then(function(rows){
+      rows = finishRows(rows);
+      var top = rows[0], last = rows[rows.length - 1];
+      if (!top) { setStatus('这个科类暂时没有数据。', 'err'); return; }
+      if (rk > last.cum){
+        setStatus('这个位次超出了表内累计人数（表内累计到 ' + fmt(last.cum) + ' 人），请核对一下是不是填错了。', 'err');
+        return;
+      }
+      var row = null;
+      for (var i = 0; i < rows.length; i++){
+        if (rows[i].cum >= rk){ row = rows[i]; break; }
+      }
+      if (!row){ setStatus('没有找到对应分数段。', 'err'); return; }
+      if (row.rank && rk < row.rank){
+        setStatus('位次 ' + fmt(rk) + ' 高于表内最高分段的起始名次（' + fmt(row.rank) + ' 名，' + row.lo + ' 分）。表内没有列出更高分段，请查看原表。', 'err');
+        return;
+      }
+      var h = resultHead(prov, cat) + '<div class="r-main">' + (row.t === 'band' ? esc(row.l) + '<small>分段</small>' : esc(row.l) + '<small>分左右</small>') + '</div>';
+      h += '<p class="r-detail">位次 <b>' + fmt(rk) + '</b> 在这个分数段：' + (row.t === 'top' ? esc(row.l) + ' 分及以上，累计 ' + fmt(row.cum) + ' 人' : '累计 ' + fmt(row.cum) + ' 人' + (row.same != null ? '，本段同分 ' + fmt(row.same) + ' 人' : '')) + '。</p>';
+      if (row.rank) h += '<p class="r-note">对应官方名次区间：' + fmt(row.rank) + '–' + fmt(row.cum) + ' 名。</p>';
+      else h += '<p class="r-note">查位次时看的是累计人数：位次 ' + fmt(rk) + ' 落在「' + (row.t === 'top' ? esc(row.l) + ' 分及以上' : esc(row.l) + ' 分') + '」这一档。数据仅供参考，请以省考试院公布为准。</p>';
+      setStatus('');
+      renderResult(prov, cat, rows, h);
+    }, function(){
+      setStatus('没加载出来：可能是网络慢或数据源暂时不可用。可以稍后再试，或去省考试院官网查。', 'err');
+    });
+  }
+
+  function go(){
+    if (provSel.value === '西藏') return;
+    if (mode === 'score') doScore(); else doRank();
+  }
+
+  provSel.addEventListener('change', function(){ fillCats(); resultEl.hidden = true; });
+  catSel.addEventListener('change', function(){ resultEl.hidden = true; setStatus(''); });
+  valInput.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); go(); } });
+  goBtn.addEventListener('click', go);
+  resetBtn.addEventListener('click', function(){ valInput.value = ''; resultEl.hidden = true; setStatus(''); valInput.focus(); });
+  tabScore.addEventListener('click', function(){ setMode('score'); });
+  tabRank.addEventListener('click', function(){ setMode('rank'); });
+
+  initProvinces();
+})();
+</script>
+</body>
+</html>
